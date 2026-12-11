@@ -16,12 +16,24 @@ watched, replaced or restarted on its own while the rest of the loop keeps runni
 
 | repository | what it is | docs |
 |---|---|---|
+| **[dao](https://github.com/Durham-Adaptive-Optics/dao)** | the installer: daoBase and daoTools built and installed with one command (`./install.sh`), at the versions you choose, with a private Python environment, into one folder; `source env.sh` and everything is ready | [its README](https://github.com/Durham-Adaptive-Optics/dao#readme) |
 | **[daoBase](https://github.com/Durham-Adaptive-Optics/daoBase)** | the core: low-latency POSIX shared memory (`dao.shm`) between real-time processes, ZMQ-based commands, events and logging, and a C++ component and state-machine framework for long-running RTC processes. C core, bindings for Python, Rust, Julia and MATLAB | [daobase.readthedocs.io](https://daobase.readthedocs.io/en/latest/) |
 | **[daoTools](https://github.com/Durham-Adaptive-Optics/daoTools)** | the application layer: a C library for the per-pixel and per-mode math, 70+ real-time command-line processes (pixel calibration, centroiding, reconstruction, integrators, mirror commands, telemetry) and PyQt5 GUIs for live monitoring | [daotools.readthedocs.io](https://daotools.readthedocs.io/en/latest/) |
 | **[daolite](https://github.com/davetbarr/daolite)** | Durham Adaptive Optics Latency Inspection and Timing Estimator: models the latency of an RTC (camera readout, calibration, centroiding, reconstruction, control) to size a system before it is built | [daolite.readthedocs.io](https://daolite.readthedocs.io) |
 
 With these, you can build a complete single-conjugate AO loop on a Linux machine: the same tools
 that run our benches.
+
+**Installing.** The [dao installer](https://github.com/Durham-Adaptive-Optics/dao) is one way:
+it installs daoBase and daoTools together, without touching the rest of the machine.
+
+```bash
+git clone https://github.com/Durham-Adaptive-Optics/dao.git
+cd dao && ./install.sh
+```
+
+Each repository can still be installed on its own, following its README (daoBase alone, for
+example, to use the shared memory from your own programs).
 
 ## More under the hood
 
